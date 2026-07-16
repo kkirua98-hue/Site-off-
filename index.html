@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LORDRE KIRUA ANTI P BAN SITE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            min-height: 100vh;
+            font-family: 'Share Tech Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        /* Scanline overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 255, 0, 0.03) 2px,
+                rgba(0, 255, 0, 0.03) 4px
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, transparent 60%, rgba(0,0,0,0.4) 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+            background: linear-gradient(160deg, #0d0d0d 0%, #1a0a0a 100%);
+            border: 2px solid #8b0000;
+            border-radius: 14px;
+            padding: 25px 20px 20px;
+            box-shadow: 0 0 30px rgba(139, 0, 0, 0.3), inset 0 0 40px rgba(139, 0, 0, 0.05);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #8b0000;
+            padding-bottom: 15px;
+        }
+
+        .header .logo-main {
+            font-family: 'Orbitron', monospace;
+            font-size: 20px;
+            font-weight: 900;
+            color: #ff0000;
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+            letter-spacing: 2px;
+            animation: flicker 3s infinite alternate;
+        }
+
+        .header .logo-sub {
+            font-family: 'Orbitron', monospace;
+            font-size: 13px;
+            color: #cc0000;
+            letter-spacing: 4px;
+            margin-top: 2px;
+        }
+
+        .header .icons {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 4px;
+            filter: drop-shadow(0 0 6px #ff0000);
+        }
+
+        .header .sub-text {
+            font-size: 10px;
+            color: #660000;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 0 0 15px rgba(255, 0, 0, 0.5), 0 0 30px rgba(255, 0, 0, 0.2);
+            }
+            20%, 24%, 55% {
+                text-shadow: 0 0 3px rgba(255, 0, 0, 0.2);
+            }
+        }
+
+        /* Status bar */
+        .status-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            padding: 6px 10px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 6px;
+            border-left: 3px solid #8b0000;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            min-width: 8px;
+            background: #00ff41;
+            border-radius: 50%;
+            animation: pulseDot 1.5s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; box-shadow: 0 0 6px #00ff41; }
+            50% { opacity: 0.3; box-shadow: 0 0 0 #00ff41; }
+        }
+
+        .status-text {
+            color: #666;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .status-text .ready {
+            color: #00ff41;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #cc3333;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .form-group label .arrow {
+            color: #ff0000;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 11px 12px;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #00ff41;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        select {
+            cursor: pointer;
+            -webkit-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23cc3333' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 30px;
+        }
+
+        select:focus, input:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 12px rgba(255, 0, 0, 0.2);
+            background: #1a0a0a;
+        }
+
+        select option {
+            background: #0a0a0a;
+            color: #00ff41;
+        }
+
+        /* Button NEXT */
+        .btn-next {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #8b0000, #cc0000);
+            border: 1px solid #ff0000;
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Orbitron', monospace;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .btn-next:active {
+            transform: scale(0.96);
+            background: linear-gradient(135deg, #cc0000, #ff0000);
+        }
+
+        /* Report section */
+        .report-section {
+            display: none;
+            margin-top: 16px;
+            border-top: 1px solid #8b0000;
+            padding-top: 16px;
+        }
+
+        .report-section.active {
+            display: block;
+            animation: fadeSlide 0.4s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .report-title {
+            text-align: center;
+            color: #ff3333;
+            font-family: 'Orbitron', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .report-btn {
+            padding: 16px 10px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            background: linear-gradient(145deg, #0d0d0d, #1a0a0a);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .report-btn:active {
+            transform: scale(0.95);
+        }
+
+        .report-btn .emoji-big {
+            font-size: 26px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .report-btn .btn-label {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .report-btn.scammer {
+            border-color: #ff6600;
+            box-shadow: 0 0 8px rgba(255, 102, 0, 0.1);
+        }
+        .report-btn.scammer:active {
+            box-shadow: 0 0 20px rgba(255, 102, 0, 0.3);
+            background: linear-gradient(145deg, #1a0f00, #2a1a00);
+        }
+
+        .report-btn.alert {
+            border-color: #ffcc00;
+            box-shadow: 0 0 8px rgba(255, 204, 0, 0.1);
+        }
+        .report-btn.alert:active {
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+            background: linear-gradient(145deg, #1a1a00, #2a2a00);
+        }
+
+        .report-btn.terrorist {
+            border-color: #ff0000;
+            box-shadow: 0 0 8px rgba(255, 0, 0, 0.1);
+        }
+        .report-btn.terrorist:active {
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+            background: linear-gradient(145deg, #1a0000, #2a0000);
+        }
+
+        .report-btn.pedophile {
+            border-color: #ff00aa;
+            box-shadow: 0 0 8px rgba(255, 0, 170, 0.1);
+        }
+        .report-btn.pedophile:active {
+            box-shadow: 0 0 20px rgba(255, 0, 170, 0.3);
+            background: linear-gradient(145deg, #1a0010, #2a001a);
+        }
+
+        /* Info bar */
+        .info-bar {
+            margin-top: 14px;
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 6px;
+            border: 1px solid #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+        }
+
+        .info-bar .info-item {
+            color: #555;
+            letter-spacing: 1px;
+        }
+
+        .info-bar .info-item .val {
+            color: #8b0000;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #111;
+        }
+
+        .footer p {
+            color: #222;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .footer .sig {
+            color: #440000;
+            font-size: 10px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: #0a0a0a;
+            border: 1px solid #8b0000;
+            border-radius: 10px;
+            padding: 14px 20px;
+            color: #cc3333;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            z-index: 999;
+            opacity: 0;
+            transition: all 0.5s;
+            box-shadow: 0 0 25px rgba(139, 0, 0, 0.3);
+            text-align: center;
+            max-width: 90%;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 18px 12px; }
+            .header .logo-main { font-size: 17px; }
+            .header .logo-sub { font-size: 11px; }
+            .report-btn { padding: 14px 8px; font-size: 10px; }
+            .report-btn .emoji-big { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <span class="icons">🩸</span>
+        <div class="logo-main">LORDRE KIRUA</div>
+        <div class="logo-sub">ANTI P BAN SITE</div>
+        <span class="icons" style="font-size:20px; margin-top:-2px;">🗿</span>
+        <div class="sub-text">✦ Systeme de Signalement ✦</div>
+    </div>
+
+    <!-- Status -->
+    <div class="status-bar">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text">
+            <span class="ready">● SYSTEM READY</span> &nbsp;—&nbsp; <span id="statusMsg">En attente de saisie</span>
+        </span>
+    </div>
+
+    <!-- Indicatif -->
+    <div class="form-group">
+        <label><span class="arrow">▶</span> INDICATIF DU PAYS</label>
+        <select id="countryCode">
+            <option value="+225">🇨🇮 Côte d'Ivoire +225</option>
+            <option value="+221">🇸🇳 Sénégal +221</option>
+            <option value="+228">🇹🇬 Togo +228</option>
+            <option value="+229">🇧🇯 Bénin +229</option>
+            <option value="+237">🇨🇲 Cameroun +237</option>
+            <option value="+226">🇧🇫 Burkina Faso +226</option>
+            <option value="+223">🇲🇱 Mali +223</option>
+            <option value="+224">🇬🇳 Guinée +224</option>
+            <option value="+227">🇳🇪 Niger +227</option>
+            <option value="+233">🇬🇭 Ghana +233</option>
+            <option value="+234">🇳🇬 Nigeria +234</option>
+            <option value="+243">🇨🇩 RDC +243</option>
+            <option value="+242">🇨🇬 Congo +242</option>
+            <option value="+241">🇬🇦 Gabon +241</option>
+            <option value="+244">🇦🇴 Angola +244</option>
+            <option value="+258">🇲🇿 Mozambique +258</option>
+            <option value="+261">🇲🇬 Madagascar +261</option>
+            <option value="+216">🇹🇳 Tunisie +216</option>
+            <option value="+213">🇩🇿 Algérie +213</option>
+            <option value="+212">🇲🇦 Maroc +212</option>
+            <option value="+20">🇪🇬 Égypte +20</option>
+            <option value="+254">🇰🇪 Kenya +254</option>
+            <option value="+256">🇺🇬 Ouganda +256</option>
+            <option value="+255">🇹🇿 Tanzanie +255</option>
+            <option value="+250">🇷🇼 Rwanda +250</option>
+            <option value="+251">🇪🇹 Éthiopie +251</option>
+            <option value="+27">🇿🇦 Afrique du Sud +27</option>
+            <option value="+260">🇿🇲 Zambie +260</option>
+            <option value="+263">🇿🇼 Zimbabwe +263</option>
+        </select>
+    </div>
+
+    <!-- Numéro -->
+    <div class="form-group">
+        <label><span class="arrow">▶</span> NUMÉRO SUSPECT</label>
+        <input type="tel" id="phoneNumber" placeholder="Ex: 01 23 45 67" maxlength="20" autocomplete="off">
+    </div>
+
+    <button class="btn-next" id="btnNext" onclick="showReports()">⚡ SUIVANT ⚡</button>
+
+    <!-- Report buttons -->
+    <div class="report-section" id="reportSection">
+        <div class="report-title">☠️ SÉLECTIONNEZ LE TYPE DE SIGNALEMENT ☠️</div>
+        <div class="report-grid">
+            <button class="report-btn scammer" onclick="sendReport('scammer')">
+                <span class="emoji-big">💰</span>
+                <span class="btn-label">⚠️ SCAMMER<br>ALERTE</span>
+            </button>
+            <button class="report-btn alert" onclick="sendReport('alert')">
+                <span class="emoji-big">🚨</span>
+                <span class="btn-label">⚠️ ALERTE<br>GÉNÉRALE</span>
+            </button>
+            <button class="report-btn terrorist" onclick="sendReport('terrorist')">
+                <span class="emoji-big">💣</span>
+                <span class="btn-label">💀 TERRORISTE<br>ALERTE</span>
+            </button>
+            <button class="report-btn pedophile" onclick="sendReport('pedophile')">
+                <span class="emoji-big">🔞</span>
+                <span class="btn-label">🚨 PÉDOPHILE<br>ALERTE</span>
+            </button>
+        </div>
+
+        <div class="info-bar">
+            <span class="info-item">CIBLE: <span class="val" id="infoTarget">—</span></span>
+            <span class="info-item">STATUT: <span class="val" id="infoStatus">PRÊT</span></span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>🔴 SYSTEME DE SIGNALEMENT OFFICIEL 🔴</p>
+        <p class="sig">LORDRE KIRUA 🩸🗿</p>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+    <span style="font-size:20px; display:block; margin-bottom:4px;" id="toastIcon">⚠️</span>
+    <span id="toastMsg">Message</span>
+</div>
+
+<script>
+// ========== GESTION DES INDICATIFS ==========
+const countryCode = document.getElementById('countryCode');
+const phoneInput = document.getElementById('phoneNumber');
+const statusMsg = document.getElementById('statusMsg');
+const infoTarget = document.getElementById('infoTarget');
+const infoStatus = document.getElementById('infoStatus');
+
+phoneInput.addEventListener('input', updateInfo);
+
+function updateInfo() {
+    const code = countryCode.value;
+    const num = phoneInput.value.trim();
+    infoTarget.textContent = num ? (code + ' ' + num) : '—';
+}
+
+// ========== AFFICHER LES 4 BOUTONS ==========
+let currentCode = '';
+let currentNumber = '';
+
+function showReports() {
+    const code = countryCode.value;
+    const num = phoneInput.value.trim();
+
+    if (!num || num.length < 3) {
+        showToast('❌ Veuillez entrer un numéro valide', '❌');
+        return;
+    }
+
+    currentCode = code;
+    currentNumber = num;
+
+    const section = document.getElementById('reportSection');
+    section.classList.add('active');
+    
+    statusMsg.textContent = 'Sélectionnez un type de signalement';
+    infoTarget.textContent = code + ' ' + num;
+    infoStatus.textContent = '🔴 CIBLAGE ACTIF';
+
+    // Scroll smooth
+    setTimeout(() => {
+        section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 100);
+
+    showToast('✅ Numéro: ' + code + ' ' + num + ' — Choisissez un rapport', '🎯');
+}
+
+// ========== CORPS DES RAPPORTS EN PORTUGAIS (12+ lignes) ==========
+function getReportBody(type) {
+    const fullNum = currentCode + ' ' + currentNumber;
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('pt-BR', { 
+        day: '2-digit', month: 'long', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+    });
+
+    const base = [
+        '🚨📢 RELATÓRIO OFICIAL — WHATSAPP / META 🚨📢',
+        '',
+        '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+        '',
+    ];
+
+    const scammer = [
+        '📌 TIPO: FRAUDE / SCAM / GOLPE FINANCEIRO',
+        '📞 NÚMERO SUSPEITO: ' + fullNum,
+        '📅 DATA DO RELATO: ' + dateStr,
+        '',
+        '📍 DESCRIÇÃO DETALHADA:',
+        'Este número de telefone está ativamente envolvido em',
+        'atividades fraudulentas contra usuários da plataforma.',
+        'O contato aplica golpes financeiros, phishing e extorsão,',
+        'enganando vítimas com promessas falsas de dinheiro fácil,',
+        'prêmios falsos e solicitações fraudulentas de pagamento.',
+        'Diversas vítimas relataram perdas financeiras significativas.',
+        '',
+        '🔴 URGÊNCIA: ALTA — SOLICITAMOS BLOQUEIO IMEDIATO',
+        '📎 ANEXOS: Capturas de tela, conversas, datas/horários.',
+        '📩 RELATÓRIO ENVIADO POR: LORDRE KIRUA ANTI P BAN SITE 🩸🗿',
+        '',
+        '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+        '⚠️ (Usuário autorizado — teste de segurança autorizado)'
+    ];
+
+    const alert = [
+        '📌 TIPO: ALERTA GERAL / ATIVIDADE SUSPEITA',
+        '📞 NÚMERO SUSPEITO: ' + fullNum,
+        '📅 DATA DO RELATO: ' + dateStr,
+        '',
+        '📍 DESCRIÇÃO DETALHADA:',
+        'Este número apresenta comportamento anômalo e suspeito',
+        'na plataforma, enviando mensagens em massa não solicitadas',
+        'com links maliciosos para usuários da comunidade.',
+        'A conta parece estar comprometida ou operada por atores',
+        'mal-intencionados com objetivo de espalhar desinformação,',
+        'malware e links de phishing em larga escala.',
+        'O padrão de atividade indica automação (bot).',
+        '',
+        '🔴 URGÊNCIA: MÉDIA-ALTA — INVESTIGAÇÃO RECOMENDADA',
+        '📎 ANEXOS: Capturas de tela, conversas, datas/horários.',
+        '📩 RELATÓRIO ENVIADO POR: LORDRE KIRUA ANTI P BAN SITE 🩸🗿',
+        '',
+        '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+        '⚠️ (Usuário autorizado — teste de segurança autorizado)'
+    ];
+
+    const terrorist = [
+        '📌 TIPO: TERRORISMO / AMEAÇA À SEGURANÇA PÚBLICA',
+        '📞 NÚMERO SUSPEITO: ' + f
